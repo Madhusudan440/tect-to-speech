@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MADHUSUDAN TEXT TO SPEECH</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      overflow:hidden;
+      background:linear-gradient(135deg,#0f172a,#1e293b,#111827);
+      background-size:400% 400%;
+      animation:bgMove 10s infinite alternate;
+    }
+
+    @keyframes bgMove{
+      0%{
+        background-position:left;
+      }
+      100%{
+        background-position:right;
+      }
+    }
+
+    .container{
+      width:450px;
+      padding:30px;
+      border-radius:25px;
+      background:rgba(255,255,255,0.08);
+      backdrop-filter:blur(15px);
+      border:1px solid rgba(255,255,255,0.2);
+      box-shadow:0 0 30px rgba(0,255,255,0.3);
+      animation:fadeIn 1s ease;
+      position:relative;
+    }
+
+    @keyframes fadeIn{
+      from{
+        transform:scale(0.7);
+        opacity:0;
+      }
+      to{
+        transform:scale(1);
+        opacity:1;
+      }
+    }
+
+    h1{
+      text-align:center;
+      color:#38bdf8;
+      font-size:32px;
+      margin-bottom:5px;
+      text-shadow:0 0 20px #38bdf8;
+      animation:glow 2s infinite alternate;
+    }
+
+    h2{
+      text-align:center;
+      color:white;
+      margin-bottom:25px;
+      letter-spacing:2px;
+      font-size:16px;
+    }
+
+    @keyframes glow{
+      from{
+        text-shadow:0 0 10px #38bdf8;
+      }
+      to{
+        text-shadow:0 0 25px #06b6d4;
+      }
+    }
+
+    textarea{
+      width:100%;
+      height:120px;
+      border:none;
+      outline:none;
+      resize:none;
+      border-radius:15px;
+      padding:15px;
+      font-size:16px;
+      background:#1e293b;
+      color:white;
+      margin-bottom:15px;
+      transition:0.3s;
+    }
+
+    textarea:focus{
+      transform:scale(1.02);
+      box-shadow:0 0 15px #38bdf8;
+    }
+
+    textarea::placeholder{
+      color:#94a3b8;
+    }
+
+    select{
+      width:100%;
+      padding:12px;
+      margin-top:12px;
+      border:none;
+      border-radius:12px;
+      background:#1e293b;
+      color:white;
+      font-size:15px;
+      outline:none;
+      transition:0.3s;
+    }
+
+    select:hover{
+      box-shadow:0 0 10px #38bdf8;
+    }
+
+    button{
+      width:100%;
+      padding:14px;
+      margin-top:15px;
+      border:none;
+      border-radius:15px;
+      background:linear-gradient(45deg,#06b6d4,#3b82f6);
+      color:white;
+      font-size:16px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.4s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    button:hover{
+      transform:translateY(-3px);
+      box-shadow:0 0 20px #38bdf8;
+    }
+
+    button::before{
+      content:"";
+      position:absolute;
+      top:0;
+      left:-100%;
+      width:100%;
+      height:100%;
+      background:rgba(255,255,255,0.2);
+      transition:0.5s;
+    }
+
+    button:hover::before{
+      left:100%;
+    }
+
+    .wave{
+      display:flex;
+      justify-content:center;
+      align-items:flex-end;
+      gap:6px;
+      margin-top:25px;
+      height:50px;
+    }
+
+    .wave span{
+      width:7px;
+      background:#38bdf8;
+      border-radius:20px;
+      animation:wave 1s infinite;
+    }
+
+    .wave span:nth-child(1){animation-delay:0s;}
+    .wave span:nth-child(2){animation-delay:0.1s;}
+    .wave span:nth-child(3){animation-delay:0.2s;}
+    .wave span:nth-child(4){animation-delay:0.3s;}
+    .wave span:nth-child(5){animation-delay:0.4s;}
+    .wave span:nth-child(6){animation-delay:0.5s;}
+    .wave span:nth-child(7){animation-delay:0.6s;}
+
+    @keyframes wave{
+      0%,100%{
+        height:15px;
+      }
+      50%{
+        height:45px;
+      }
+    }
+
+    .circle{
+      position:absolute;
+      border-radius:50%;
+      background:rgba(56,189,248,0.15);
+      animation:float 10s linear infinite;
+    }
+
+    .circle:nth-child(1){
+      width:90px;
+      height:90px;
+      left:10%;
+      bottom:-100px;
+    }
+
+    .circle:nth-child(2){
+      width:60px;
+      height:60px;
+      right:10%;
+      bottom:-80px;
+      animation-duration:7s;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+      }
+      50%{
+        opacity:1;
+      }
+      100%{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="circle"></div>
+  <div class="circle"></div>
+
+  <div class="container">
+
+    <h1>MADHUSUDAN</h1>
+    <h2>TEXT TO SPEECH CONVERTER</h2>
+
+    <textarea id="text" placeholder="Enter your text..."></textarea>
+
+    <!-- Language -->
+    <select id="languageSelect">
+      <option value="en-US">English</option>
+      <option value="hi-IN">Hindi</option>
+      <option value="kn-IN">Kannada</option>
+      <option value="ta-IN">Tamil</option>
+      <option value="te-IN">Telugu</option>
+      <option value="ml-IN">Malayalam</option>
+      <option value="fr-FR">French</option>
+      <option value="de-DE">German</option>
+      <option value="ja-JP">Japanese</option>
+    </select>
+
+    <!-- Voices -->
+    <select id="voiceSelect"></select>
+
+    <button id="speakBtn">🔊 SPEAK</button>
+
+    <button id="stopBtn">⛔ STOP</button>
+
+    <!-- Animation -->
+    <div class="wave">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+  </div>
+
+  <script>
+    const textInput = document.getElementById("text");
+    const languageSelect = document.getElementById("languageSelect");
+    const voiceSelect = document.getElementById("voiceSelect");
+    const speakBtn = document.getElementById("speakBtn");
+    const stopBtn = document.getElementById("stopBtn");
+
+    let voices = [];
+
+    // Load voices properly
+    function loadVoices() {
+      voices = speechSynthesis.getVoices();
+
+      voiceSelect.innerHTML = "";
+
+      const selectedLang = languageSelect.value;
+
+      const filteredVoices = voices.filter(voice =>
+        voice.lang.includes(selectedLang.split("-")[0])
+      );
+
+      filteredVoices.forEach((voice, index) => {
+        const option = document.createElement("option");
+
+        option.value = voices.indexOf(voice);
+        option.textContent = `${voice.name} - ${voice.lang}`;
+
+        voiceSelect.appendChild(option);
+      });
+    }
+
+    // Important Fix
+    speechSynthesis.onvoiceschanged = loadVoices;
+
+    // Initial Load Delay Fix
+    window.onload = () => {
+      loadVoices();
+
+      setTimeout(loadVoices, 500);
+    };
+
+    languageSelect.addEventListener("change", loadVoices);
+
+    // Speak
+    speakBtn.addEventListener("click", () => {
+
+      const text = textInput.value.trim();
+
+      if(text === ""){
+        alert("Please enter text");
+        return;
+      }
+
+      speechSynthesis.cancel();
+
+      const speech = new SpeechSynthesisUtterance(text);
+
+      speech.lang = languageSelect.value;
+
+      const selectedVoice = voices[voiceSelect.value];
+
+      if(selectedVoice){
+        speech.voice = selectedVoice;
+      }
+
+      speech.rate = 1;
+      speech.pitch = 1;
+      speech.volume = 1;
+
+      speechSynthesis.speak(speech);
+    });
+
+    // Stop
+    stopBtn.addEventListener("click", () => {
+      speechSynthesis.cancel();
+    });
+  </script>
+
+</body>
+</html>
